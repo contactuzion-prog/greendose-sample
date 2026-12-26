@@ -1095,10 +1095,22 @@
     .roadmap-svg-box {
       background: rgba(207, 236, 192, 0.1);
       border-radius: var(--radius-md);
-      padding: 22px;
-      display: flex;
-      justify-content: center;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
       margin-bottom: 24px;
+      border: 1px solid rgba(207, 236, 192, 0.22);
+    }
+
+    .roadmap-svg-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .roadmap-svg-box:hover img {
+      transform: scale(1.03);
     }
 
     .roadmap-badge {
@@ -2698,32 +2710,37 @@
           badge: 'STEP 01 · LOCATION',
           title: '상권·입지 분석',
           desc: '후보 점포의 점심 오피스 유동인구와 반경 2km 배달 세대를 함께 분석해 적정 임대료와 출점 타당성을 검토합니다.',
-          svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><rect x="16" y="14" width="208" height="102" rx="12" fill="#FAF6EE"/><circle cx="88" cy="65" r="28" fill="#CFECC0" stroke="#133B27" stroke-width="3"/><circle cx="88" cy="65" r="9" fill="#FF6B4A"/><rect x="130" y="42" width="76" height="14" rx="7" fill="#133B27"/><rect x="130" y="66" width="56" height="12" rx="6" fill="#1F7A4C"/></svg>`
+          img: 'images/roadmap-location.webp',
+          alt: '오크 데스크 위 지도와 반경 핀, 태블릿이 놓인 GREENDOSE 상권·입지 분석 실사'
         },
         {
           badge: 'STEP 02 · SPACE',
           title: '공간 설계·시공',
           desc: '10~15평에 맞춘 일자형 토핑 바, 냉장 쇼케이스, 픽업 존 도면을 설계하고 표준 가이드에 따라 시공합니다.',
-          svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><rect x="16" y="14" width="208" height="102" rx="12" fill="#FAF6EE"/><rect x="30" y="28" width="84" height="36" rx="6" fill="#CFECC0"/><rect x="126" y="28" width="84" height="36" rx="6" fill="#FFF0B8"/><rect x="30" y="74" width="180" height="28" rx="6" fill="#133B27"/></svg>`
+          img: 'images/roadmap-space.webp',
+          alt: '딥 포레스트 루버 벽면과 코랄 도어, 건축 도면과 마감재 샘플이 놓인 빈 10평 매장 실사'
         },
         {
           badge: 'STEP 03 · TRAINING',
           title: '5일 실전 조리교육',
           desc: '그램(g) 단위 스쿱 계량, 위생 관리, 포스·배달 앱 운영까지 본사 직영점에서 5일간 실습 교육을 진행합니다.',
-          svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><rect x="16" y="14" width="208" height="102" rx="12" fill="#FAF6EE"/><circle cx="68" cy="65" r="24" fill="#FF6B4A"/><rect x="108" y="42" width="96" height="14" rx="7" fill="#133B27"/><rect x="108" y="66" width="76" height="12" rx="6" fill="#D4F04A"/></svg>`
+          img: 'images/roadmap-training.webp',
+          alt: '신선 재료가 정돈된 스테인리스 냉장 밧드와 전자저울, 유리 드레싱 병이 놓인 조리 스테이션 실사'
         },
         {
           badge: 'STEP 04 · CARE',
           title: '오픈 후 정례 관리',
           desc: '오픈 직후 현장 코칭과 정기 위생·발주 점검, 네이버 플레이스·구글 비즈니스 프로필 기초 정보 세팅을 지원합니다.',
-          svg: `<svg viewBox="0 0 240 130" width="220" aria-hidden="true"><rect x="16" y="14" width="208" height="102" rx="12" fill="#CFECC0"/><path d="M46 86 L92 56 L136 72 L192 36" fill="none" stroke="#133B27" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="192" cy="36" r="8" fill="#FF6B4A"/></svg>`
+          img: 'images/roadmap-care.webp',
+          alt: '오크 카운터 위 추상 그래프 태블릿, 운영 바인더, 체크리스트, 텀블러가 놓인 정례 관리 실사'
         }
       ];
 
       const roadmapBtns = document.querySelectorAll('.roadmap-btn');
       function renderRoadmap(idx) {
         const item = roadmapData[idx];
-        document.getElementById('roadmapSvg').innerHTML = item.svg;
+        document.getElementById('roadmapSvg').innerHTML =
+          `<img src="${item.img}" alt="${item.alt}" width="1200" height="675" loading="lazy" decoding="async" />`;
         document.getElementById('roadmapBadge').textContent = item.badge;
         document.getElementById('roadmapTitle').textContent = item.title;
         document.getElementById('roadmapDesc').textContent = item.desc;
